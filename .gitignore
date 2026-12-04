@@ -1,0 +1,17 @@
+.env
+*.env
+*.secret
+*.key
+*.pem
+secrets/
+config/*
+!config/.gitkeep
+services/*/config/
+services/*/cache/
+media/
+downloads/
+backups/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
