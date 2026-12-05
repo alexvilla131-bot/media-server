@@ -5,6 +5,29 @@ networks:
     driver: bridge
 
 services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.1.2-r4-ls425
+    container_name: qbittorrent
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-10}
+      TZ: ${TZ:-Europe/Paris}
+      WEBUI_PORT: 8080
+      TORRENTING_PORT: ${QBITTORRENT_PORT:-6881}
+    volumes:
+      - ${DOCKER_ROOT:-/volume1/docker}/qbittorrent:/config
+      - ${DOWNLOADS_ROOT:-/volume1/downloads}:/downloads
+    ports:
+      - "${QBITTORRENT_WEBUI_PORT:-8085}:8080"
+      - "${QBITTORRENT_PORT:-6881}:${QBITTORRENT_PORT:-6881}/tcp"
+      - "${QBITTORRENT_PORT:-6881}:${QBITTORRENT_PORT:-6881}/udp"
+    networks:
+      - media
+    restart: unless-stopped
+    depends_on:
+      - radarr
+      - sonarr
+
   jellyfin:
     image: jellyfin/jellyfin:12.4
     container_name: jellyfin

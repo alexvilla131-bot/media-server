@@ -18,6 +18,7 @@ Prowlarr --> Radarr --> downloads --> media/movies
 Prowlarr --> Sonarr --> downloads --> media/series
                                   --> media/anime
 Bazarr --> Radarr/Sonarr --> media
+qBittorrent --> downloads --> Radarr/Sonarr --> media
 Jellyseerr --> Radarr/Sonarr --> Jellyfin
 Jellyfin --> /media
 Jellyfin --> /dev/dri/renderD128
