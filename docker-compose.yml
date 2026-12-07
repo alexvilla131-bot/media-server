@@ -85,6 +85,7 @@ services:
       - ${DOCKER_ROOT:-/volume1/docker}/radarr:/config
       - ${MEDIA_ROOT:-/volume1/media}:/data/media
       - ${DOWNLOADS_ROOT:-/volume1/downloads}:/data/downloads
+      - ${DOWNLOADS_ROOT:-/volume1/downloads}:/downloads
     ports:
       - "${RADARR_PORT:-7878}:7878"
     networks:
@@ -104,6 +105,7 @@ services:
       - ${DOCKER_ROOT:-/volume1/docker}/sonarr:/config
       - ${MEDIA_ROOT:-/volume1/media}:/data/media
       - ${DOWNLOADS_ROOT:-/volume1/downloads}:/data/downloads
+      - ${DOWNLOADS_ROOT:-/volume1/downloads}:/downloads
     ports:
       - "${SONARR_PORT:-8989}:8989"
     networks:
